@@ -1,0 +1,57 @@
+---
+// What the page says, in the form search engines and assistants read.
+import { questions } from "../data/questions";
+
+interface Props {
+  description: string;
+}
+
+const { description } = Astro.props;
+const url = "https://freeyouromni.com/";
+
+const graph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${url}#website`,
+      url,
+      name: "Free Your Omni",
+      description,
+      inLanguage: "en",
+    },
+    {
+      "@type": "HowTo",
+      "@id": `${url}#how-to`,
+      name: "How to use your Target Omni with Autodarts",
+      description,
+      image: `${url}share.jpg`,
+      totalTime: "PT1M",
+      tool: { "@type": "HowToTool", name: "A Mac or Windows computer on the same Wi-Fi as your Omni" },
+      step: [
+        ["Copy the line", "Copy the line for your computer, Mac or Windows."],
+        ["Open Terminal or PowerShell", "On a Mac, open Terminal. On Windows, open PowerShell."],
+        ["Paste it and press return", "Paste the line, then press return. It takes about a minute."],
+        ["Open the link it gives you", "Open the link it prints, sign in to Autodarts or make an account, and add your board."],
+      ].map(([name, text], i) => ({
+        "@type": "HowToStep",
+        position: i + 1,
+        name,
+        text,
+        url: `${url}#how-to`,
+      })),
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${url}#questions`,
+      mainEntity: questions.map(([name, text]) => ({
+        "@type": "Question",
+        name,
+        acceptedAnswer: { "@type": "Answer", text },
+      })),
+    },
+  ],
+};
+---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(graph)} />

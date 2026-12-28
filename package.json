@@ -1,0 +1,16 @@
+{
+  "name": "freeyouromni",
+  "type": "module",
+  "private": true,
+  "packageManager": "pnpm@12.31.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "wrangler dev",
+    "deploy": "astro build && wrangler deploy"
+  },
+  "devDependencies": {
+    "astro": "^7.5.3",
+    "wrangler": "^4.177.0"
+  }
+}

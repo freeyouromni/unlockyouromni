@@ -1,0 +1,314 @@
+---
+import Command from "../parts/Command.astro";
+import Keys from "../parts/Keys.astro";
+
+const share = `mailto:?subject=${encodeURIComponent("Unlock your Target Omni")}&body=${encodeURIComponent("https://freeyouromni.com/#how-to")}`;
+---
+
+<section class="block" id="how-to">
+  <h2>How to</h2>
+  <p>
+    You’ll need a Mac or Windows computer on the same Wi-Fi as your Omni. Never done anything like
+    this? You’ll be fine. It’s four steps.
+  </p>
+  <a class="button send" href={share} data-visitors-event="send_to_computer">
+    Send this page to my computer
+  </a>
+
+  <fieldset class="tabs">
+    <legend class="hidden">Your computer</legend>
+    {[
+      ["mac", "Mac"],
+      ["windows", "Windows"],
+    ].map(([id, name]) => (
+      <label>
+        <input
+          type="radio"
+          name="computer"
+          id={id}
+          checked={id === "mac"}
+          data-visitors-event="choose_computer"
+          data-visitors-computer={id}
+        />
+        {name}
+      </label>
+    ))}
+  </fieldset>
+
+  <ol class="steps">
+    <li class="step step-copy">
+      <div class="step-words">
+        <h3>Copy this line</h3>
+        <p>You don’t need to understand it. Just press Copy.</p>
+      </div>
+      <div class="mac">
+        <Command
+          action="unlock"
+          computer="mac"
+          command="curl -fsSL https://freeyouromni.com/go.sh | sh"
+          large
+        />
+      </div>
+      <div class="windows">
+        <Command
+          action="unlock"
+          computer="windows"
+          command="irm https://freeyouromni.com/go.ps1 | iex"
+          large
+        />
+      </div>
+    </li>
+    <li class="step step-row">
+      <div class="step-words mac">
+        <h3>Open Terminal</h3>
+        <p>It’s already on your Mac. Hold ⌘ and press space, type Terminal, then press return.</p>
+      </div>
+      <div class="step-words windows">
+        <h3>Open PowerShell</h3>
+        <p>It’s already on your PC. Press the Windows key, type PowerShell, then press Enter.</p>
+      </div>
+      <div class="mac">
+        <Keys presses={[["⌘", "space"]]} />
+      </div>
+      <div class="windows">
+        <Keys presses={[["windows"]]} />
+      </div>
+    </li>
+    <li class="step step-row">
+      <div class="step-words mac">
+        <h3>Paste it and press return</h3>
+        <p>Hold ⌘ and press V, then press return. It takes about a minute.</p>
+      </div>
+      <div class="step-words windows">
+        <h3>Paste it and press Enter</h3>
+        <p>Hold Ctrl and press V, then press Enter. It takes about a minute.</p>
+      </div>
+      <div class="mac">
+        <Keys presses={[["⌘", "V"], ["return"]]} />
+      </div>
+      <div class="windows">
+        <Keys presses={[["Ctrl", "V"], ["Enter"]]} />
+      </div>
+    </li>
+    <li class="step step-row">
+      <div class="step-words">
+        <h3>Open the link it gives you</h3>
+        <p>Sign in to Autodarts, or make an account, and add your board. Then throw some darts.</p>
+      </div>
+      <div class="picture terminal-pic" aria-hidden="true">
+        <div class="terminal">
+          <div class="terminal-bar"><i></i><i></i><i></i></div>
+          <div class="terminal-body">
+            <p class="terminal-done"><span>✓</span> Autodarts is on.</p>
+            <p>Finish setting it up:<br /><span class="terminal-link">http://192.168.1.50:3180</span></p>
+          </div>
+        </div>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<style is:global>
+  :root:has(#windows:checked) .mac,
+  :root:not(:has(#windows:checked)) .windows {
+    display: none;
+  }
+
+  .tabs {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    justify-self: start;
+    padding: 3px;
+    border: 0;
+    border-radius: 12px;
+    background: light-dark(#eceef7, var(--wash));
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 3px 50% 3px 3px;
+      border-radius: 9px;
+      background: var(--raised);
+      box-shadow: 0 1px 2px #07071620;
+      transition: translate 250ms var(--out);
+    }
+
+    &:has(#windows:checked)::before {
+      translate: 100%;
+    }
+
+    label {
+      position: relative;
+      display: grid;
+      place-items: center;
+      height: 38px;
+      padding-inline: 18px;
+      border-radius: 9px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+      transition: color 150ms ease;
+
+      &:has(:checked) {
+        color: var(--text);
+      }
+
+      &:has(:focus-visible) {
+        outline: 2px solid var(--accent);
+      }
+    }
+
+    input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+  }
+
+  .steps {
+    display: grid;
+    gap: 40px;
+    margin-top: 16px;
+    counter-reset: step;
+  }
+
+  .step {
+    display: grid;
+    align-content: start;
+    gap: 20px;
+    min-width: 0;
+
+    > * {
+      min-width: 0;
+    }
+  }
+
+  .step-row {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .step-words {
+    position: relative;
+    display: grid;
+    gap: 4px;
+    padding-left: 26px;
+
+    &::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font: 600 20px / 28px var(--display);
+    }
+  }
+
+  .step {
+    counter-increment: step;
+  }
+
+  .picture {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--panel);
+  }
+
+  .terminal {
+    width: 280px;
+    max-width: 86%;
+    overflow: hidden;
+    border: 1px solid #272945;
+    border-radius: 14px;
+    background: #070716;
+    box-shadow: 0 12px 32px #07071633;
+    font: 400 13px / 21px var(--mono);
+  }
+
+  .terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding-inline: 13px;
+    background: #1b1d38;
+
+    i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #484c74;
+    }
+  }
+
+  .terminal-body {
+    padding: 15px;
+    color: #c9cce6;
+
+    p + p {
+      margin-top: 10px;
+    }
+
+    .terminal-done span {
+      color: #4ade80;
+    }
+
+    .terminal-link {
+      color: #93a5ff;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+  }
+
+  .send {
+    display: none;
+  }
+
+  @media (max-width: 699px) {
+    .step-row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+  }
+
+  @media (max-width: 899px) and (pointer: coarse) {
+    .send {
+      display: flex;
+      justify-self: start;
+    }
+  }
+</style>
+
+<script>
+  if (navigator.platform.startsWith("Win")) {
+    document.querySelector<HTMLInputElement>("#windows")!.checked = true;
+  }
+
+  document.querySelector(".send")!.addEventListener("click", (event) => {
+    if (!navigator.share) return;
+    event.preventDefault();
+    navigator
+      .share({ title: document.title, url: "https://freeyouromni.com/#how-to" })
+      .catch(() => {});
+  });
+
+  // Each drawing plays once, the first time it is properly in view.
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue;
+        target.setAttribute("data-seen", "");
+        observer.unobserve(target);
+      }
+    },
+    { threshold: 0.7 },
+  );
+  for (const picture of document.querySelectorAll(".picture")) observer.observe(picture);
+</script>

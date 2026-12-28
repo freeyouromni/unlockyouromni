@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 -6 192 192">
+  <style>
+    path { fill: #070716 }
+    @media (prefers-color-scheme: dark) { path { fill: #fff } }
+    .key { fill: #f9666a }
+  </style>
+  <path d="M39.64 169.43A92 92 0 1 1 160.36 169.43L141.99 148.3A64 64 0 1 0 58.01 148.3Z"/>
+  <path class="key" d="M88.5 116.2A25 25 0 1 1 111.5 116.2L124 169.5H76Z"/>
+</svg>

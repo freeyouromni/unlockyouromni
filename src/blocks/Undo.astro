@@ -1,0 +1,25 @@
+---
+import Command from "../parts/Command.astro";
+---
+
+<section class="block" id="undo">
+  <h2>Undo</h2>
+  <p>
+    Selling it or sending it back? Paste this line the same way. It takes Free Your Omni off, puts
+    you back on DartCounter and turns Target’s updates back on.
+  </p>
+  <div class="mac">
+    <Command
+      action="undo"
+      computer="mac"
+      command="curl -fsSL https://freeyouromni.com/undo.sh | sh"
+    />
+  </div>
+  <div class="windows">
+    <Command
+      action="undo"
+      computer="windows"
+      command="irm https://freeyouromni.com/undo.ps1 | iex"
+    />
+  </div>
+</section>

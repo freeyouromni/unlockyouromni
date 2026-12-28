@@ -1,0 +1,6 @@
+# Everyone is welcome: search engines, AI assistants and their crawlers.
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+
+Sitemap: https://freeyouromni.com/sitemap.xml

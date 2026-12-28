@@ -1,0 +1,35 @@
+---
+interface Props {
+  size: number;
+  full?: boolean;
+}
+
+const { size, full } = Astro.props;
+
+// Below 40px the arms come off, so the keyhole stays readable.
+const [ring, key] = full
+  ? [
+      "M43.19 172.37A92 92 0 1 1 156.81 172.37L126.16 141.72L141.72 126.16L156.66 141.1A70 70 0 0 0 156.66 58.9L141.72 73.84L126.16 58.28L141.1 43.34A70 70 0 0 0 58.9 43.34L73.84 58.28L58.28 73.84L43.34 58.9A70 70 0 0 0 43.34 141.1L58.28 126.16L73.84 141.72Z",
+      "M90.5 115.84A22 22 0 1 1 109.5 115.84L122 172.37H78Z",
+    ]
+  : [
+      "M39.64 169.43A92 92 0 1 1 160.36 169.43L141.99 148.3A64 64 0 1 0 58.01 148.3Z",
+      "M88.5 116.2A25 25 0 1 1 111.5 116.2L124 169.5H76Z",
+    ];
+---
+
+<svg class="logo" width={size} height={size} viewBox="4 -6 192 192" aria-hidden="true">
+  <path d={ring}></path>
+  <path d={key}></path>
+</svg>
+
+<style is:global>
+  .logo {
+    flex: none;
+    fill: var(--text);
+
+    path:last-child {
+      fill: var(--coral);
+    }
+  }
+</style>

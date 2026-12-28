@@ -1,0 +1,81 @@
+---
+interface Props {
+  /** Keys pressed one after another. Keys inside a group are held together. */
+  presses: string[][];
+}
+
+const { presses } = Astro.props;
+---
+
+<div class="picture keys" aria-hidden="true">
+  {presses.map((group) => (
+    <div class="press">
+      {group.map((key) => (
+        <span class:list={["key", { wide: key === "space" }]}>
+          {key === "windows" ? (
+            <svg width="20" height="20" viewBox="0 0 16 16">
+              <path d="M1 1H7.3V7.3H1ZM8.7 1H15V7.3H8.7ZM1 8.7H7.3V15H1ZM8.7 8.7H15V15H8.7Z" />
+            </svg>
+          ) : (
+            key
+          )}
+        </span>
+      ))}
+    </div>
+  ))}
+</div>
+
+<style is:global>
+  .keys {
+    gap: 20px;
+  }
+
+  .press {
+    display: flex;
+    gap: 8px;
+  }
+
+  .key {
+    display: grid;
+    place-items: center;
+    min-width: 60px;
+    height: 60px;
+    padding-inline: 16px;
+    border: 1.5px solid light-dark(var(--text), #484c74);
+    border-bottom-width: 5px;
+    border-radius: 14px;
+    background: light-dark(#fff, var(--page));
+    color: var(--text);
+    font: 600 18px / 1 var(--display);
+    letter-spacing: -0.02em;
+
+    &.wide {
+      min-width: 148px;
+    }
+
+    svg {
+      fill: currentColor;
+    }
+  }
+
+  .press:last-child:not(:first-child) .key {
+    border-color: var(--cobalt);
+    background: var(--cobalt);
+    border-bottom-color: light-dark(var(--cobalt-deep), #0c1f8c);
+    color: #fff;
+  }
+
+  .picture[data-seen] .press {
+    animation: press 420ms var(--in-out) 250ms;
+
+    &:last-child:not(:first-child) {
+      animation-delay: 850ms;
+    }
+  }
+
+  @keyframes press {
+    45% {
+      translate: 0 4px;
+    }
+  }
+</style>

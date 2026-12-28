@@ -1,0 +1,75 @@
+---
+import "../site.css";
+import Sidebar from "../blocks/Sidebar.astro";
+import Intro from "../blocks/Intro.astro";
+import HowTo from "../blocks/HowTo.astro";
+import HowItWorks from "../blocks/HowItWorks.astro";
+import Swap from "../blocks/Swap.astro";
+import Apps from "../blocks/Apps.astro";
+import Undo from "../blocks/Undo.astro";
+import Questions from "../blocks/Questions.astro";
+import Footer from "../blocks/Footer.astro";
+import StructuredData from "../parts/StructuredData.astro";
+
+const title = "Use your Target Omni with Autodarts | Free Your Omni";
+const description =
+  "Want to use your Target Omni on Autodarts instead of DartCounter? Copy one line, paste it, and you’re set in about a minute. Free, no tech skills needed, easy to undo.";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <link rel="canonical" href="https://freeyouromni.com/" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#070716" />
+    <script is:inline src="/theme.js"></script>
+    <script
+      is:inline
+      defer
+      src="https://cdn.visitors.now/v.js"
+      data-token="0188113c-92fc-4c9b-8d20-9f2666a1b2a9"
+    ></script>
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:site_name" content="Free Your Omni" />
+    <meta property="og:url" content="https://freeyouromni.com/" />
+    <meta property="og:title" content="Use your Omni on Autodarts" />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="https://freeyouromni.com/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Use your Omni on Autodarts. A dartboard with the Omni scoring ring mounted over it." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <StructuredData description={description} />
+  </head>
+  <body>
+    <div class="page">
+      <Sidebar />
+      <main class="content">
+        <Intro />
+        <HowTo />
+        <HowItWorks />
+        <Swap />
+        <Apps />
+        <Undo />
+        <Questions />
+        <Footer />
+      </main>
+    </div>
+  </body>
+</html>

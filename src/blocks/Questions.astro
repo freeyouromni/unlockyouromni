@@ -1,0 +1,83 @@
+---
+import { questions } from "../data/questions";
+---
+
+<section class="block" id="questions">
+  <h2>Questions</h2>
+  <div class="questions">
+    {questions.map(([question, answer], i) => (
+      <details name="questions" open={i === 0}>
+        <summary data-visitors-event="question" data-visitors-question={question}>
+          <h3>{question}</h3>
+        </summary>
+        <p>{answer}</p>
+      </details>
+    ))}
+  </div>
+</section>
+
+<style is:global>
+  .questions {
+    margin-top: -20px;
+
+    details {
+      border-bottom: 1px solid var(--line);
+
+      &::details-content {
+        block-size: 0;
+        overflow: clip;
+        opacity: 0;
+        transition: 250ms var(--out);
+        transition-property: block-size, margin-top, opacity, content-visibility;
+        transition-behavior: allow-discrete;
+      }
+
+      &[open]::details-content {
+        block-size: auto;
+        margin-top: -12px;
+        opacity: 1;
+      }
+    }
+
+    summary {
+      position: relative;
+      padding: 20px 40px 20px 0;
+      list-style: none;
+      cursor: pointer;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        top: calc(50% - 0.75px);
+        right: 3px;
+        width: 13px;
+        height: 1.5px;
+        border-radius: 1px;
+        background: var(--faint);
+        transition: rotate 250ms var(--out);
+      }
+
+      &::after {
+        rotate: 90deg;
+      }
+    }
+
+    [open] summary::after {
+      rotate: 0deg;
+    }
+
+    h3 {
+      font-size: 18px;
+      letter-spacing: -0.015em;
+    }
+
+    p {
+      padding: 0 34px 22px 0;
+    }
+  }
+</style>

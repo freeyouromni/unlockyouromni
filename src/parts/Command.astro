@@ -1,0 +1,223 @@
+---
+interface Props {
+  action: "unlock" | "undo";
+  computer: "mac" | "windows";
+  command: string;
+  large?: boolean;
+}
+
+const { action, computer, command, large } = Astro.props;
+---
+
+<div class:list={["command", { large }]}>
+  <code>{command}</code>
+  <button
+    class="copy"
+    type="button"
+    data-visitors-event="copy_command"
+    data-visitors-action={action}
+    data-visitors-computer={computer}
+  >
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+      <path
+        class="copy-sheets"
+        d="M5.75 5.75H12.25A1 1 0 0 1 13.25 6.75V12.25A1 1 0 0 1 12.25 13.25H6.75A1 1 0 0 1 5.75 12.25V5.75ZM10.25 3.25V2.75H3.75A1 1 0 0 0 2.75 3.75V10.25H3.25"
+      ></path>
+      <path class="copy-tick" d="M3 8.5L6.25 11.75L13 4.75" pathLength="1"></path>
+    </svg>
+    <span class="copy-label">
+      <span>Copy</span>
+      <span>Copied</span>
+    </span>
+  </button>
+</div>
+
+<style is:global>
+  .command {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 56px;
+    padding-right: 6px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--wash);
+
+    code {
+      flex: 1;
+      min-width: 0;
+      padding: 12px 0 12px 16px;
+      overflow-x: auto;
+      color: var(--text);
+      font: 400 15px / 24px var(--mono);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+
+    &.large {
+      height: 64px;
+      padding-right: 9px;
+      border-radius: 16px;
+
+      code {
+        padding-left: 22px;
+        font-size: 17px;
+      }
+
+      .copy {
+        background: var(--cobalt);
+        color: #fff;
+      }
+    }
+  }
+
+  .copy {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 7px;
+    height: 44px;
+    padding-inline: 16px 10px;
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 500;
+    transition: 150ms ease;
+    transition-property: background-color, scale;
+
+    &:active {
+      scale: 0.97;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--line);
+      }
+
+      .large &:hover {
+        background: var(--cobalt-deep);
+      }
+    }
+
+    path {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  .copy-sheets {
+    transform-origin: center;
+    transition: 200ms ease;
+    transition-property: opacity, scale;
+  }
+
+  .copy-tick {
+    opacity: 0;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition:
+      opacity 100ms ease,
+      stroke-dashoffset 0ms 100ms;
+  }
+
+  .copy-label {
+    display: grid;
+
+    span {
+      grid-area: 1 / 1;
+      text-align: left;
+      transition: 200ms var(--out);
+      transition-property: opacity, translate, filter, visibility;
+    }
+
+    span:last-child {
+      visibility: hidden;
+      opacity: 0;
+      translate: 0 6px;
+      filter: blur(2px);
+    }
+  }
+
+  .copy[data-copied] {
+    .copy-sheets {
+      opacity: 0;
+      scale: 0.8;
+    }
+
+    .copy-tick {
+      opacity: 1;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 300ms var(--out) 60ms;
+    }
+
+    .copy-label span:first-child {
+      visibility: hidden;
+      opacity: 0;
+      translate: 0 -6px;
+      filter: blur(2px);
+    }
+
+    .copy-label span:last-child {
+      visibility: visible;
+      opacity: 1;
+      translate: 0;
+      filter: none;
+    }
+  }
+
+  @media (max-width: 599px) {
+    .command,
+    .command.large {
+      height: 56px;
+      padding-right: 5px;
+      border-radius: 14px;
+
+      code {
+        padding-left: 14px;
+        font-size: 13px;
+        letter-spacing: -0.04em;
+        mask-image: linear-gradient(90deg, #000 calc(100% - 20px), #0000);
+      }
+    }
+
+    .copy {
+      padding-inline: 14px;
+    }
+
+    .copy-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+</style>
+
+<script>
+  const resets = new WeakMap<Element, number>();
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>(".copy")) {
+    button.addEventListener("click", async () => {
+      const code = button.previousElementSibling!;
+
+      try {
+        await navigator.clipboard.writeText(code.textContent!);
+      } catch {
+        getSelection()?.selectAllChildren(code);
+        return;
+      }
+
+      button.dataset.copied = "";
+      clearTimeout(resets.get(button));
+      resets.set(
+        button,
+        window.setTimeout(() => delete button.dataset.copied, 2000),
+      );
+    });
+  }
+</script>

@@ -1,0 +1,269 @@
+---
+const ring =
+  "M43.19 172.37A92 92 0 1 1 156.81 172.37L126.16 141.72L141.72 126.16L156.66 141.1A70 70 0 0 0 156.66 58.9L141.72 73.84L126.16 58.28L141.1 43.34A70 70 0 0 0 58.9 43.34L73.84 58.28L58.28 73.84L43.34 58.9A70 70 0 0 0 43.34 141.1L58.28 126.16L73.84 141.72Z";
+const keyhole = "M90.5 115.84A22 22 0 1 1 109.5 115.84L122 172.37H78Z";
+---
+
+<section class="block" id="how-it-works">
+  <h2>How it works</h2>
+  <div class="inside">
+    <div class="inside-picture">
+      <img src="/pi.svg" width="340" height="238" alt="A Raspberry Pi 4, the small green circuit board inside the Omni" />
+    </div>
+    <div class="inside-words">
+      <h3>There’s a little computer in there</h3>
+      <p>
+        Your Omni has a Raspberry Pi 4 inside, a computer about the size of a bank card. Out of the
+        box, it runs a small program from Target that only works with DartCounter. We switch that off
+        and put Autodarts on instead.
+      </p>
+    </div>
+  </div>
+  <ol class="workings">
+    <li>
+      <div class="picture find" aria-hidden="true">
+        <svg viewBox="0 0 240 180">
+          <path
+            class="others"
+            d="M20 22H36V38H20ZM206 138H222V154H206ZM14 134H30V150H14ZM202 26H218V42H202Z"
+          ></path>
+          <g class="waves">
+            <circle cx="120" cy="90" r="46"></circle>
+            <circle cx="120" cy="90" r="62"></circle>
+            <circle cx="120" cy="90" r="78"></circle>
+          </g>
+          <g transform="translate(89 61) scale(.31)">
+            <path class="ring" d={ring}></path>
+            <path class="keyhole" d={keyhole}></path>
+          </g>
+        </svg>
+      </div>
+      <h3>Finds your Omni</h3>
+      <p>It looks around your Wi-Fi until it spots the Pi.</p>
+    </li>
+    <li>
+      <div class="picture enter" aria-hidden="true">
+        <svg viewBox="0 0 240 180">
+          <g transform="translate(10 32) scale(.66)">
+            <path class="ring" d={ring}></path>
+            <path class="keyhole" d={keyhole}></path>
+          </g>
+          <path
+            class="door-key"
+            fill-rule="evenodd"
+            d="M205 68A22 22 0 1 1 184.5 98H176V110H164V98H156V106H146V86H183.2A22 22 0 0 1 205 68ZM205 80A10 10 0 1 0 205 100A10 10 0 1 0 205 80Z"
+          ></path>
+        </svg>
+      </div>
+      <h3>Lets itself in</h3>
+      <p>It uses the login every Omni already comes with.</p>
+    </li>
+    <li>
+      <div class="picture flip" aria-hidden="true">
+        <div class="switch">
+          <img src="/brand/dartcounter.svg" width="40" height="40" alt="" />
+          <img src="/brand/autodarts.svg" width="52" height="52" alt="" />
+        </div>
+      </div>
+      <h3>Flips the switch</h3>
+      <p>Target’s program goes off, Autodarts comes on.</p>
+    </li>
+  </ol>
+</section>
+
+<style is:global>
+  .inside {
+    display: grid;
+    grid-template-columns: 368px 1fr;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 48px;
+  }
+
+  .inside-picture {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 280px;
+    border-radius: 16px;
+    background: var(--panel);
+
+    img {
+      width: 84%;
+      height: auto;
+    }
+  }
+
+  .inside-words {
+    display: grid;
+    gap: 4px;
+
+    h3 {
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      max-width: 420px;
+    }
+  }
+
+  @media (max-width: 699px) {
+    .inside {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .inside-picture {
+      height: 240px;
+    }
+  }
+
+  .workings {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px 20px;
+
+    .picture {
+      margin-bottom: 16px;
+    }
+
+    svg {
+      width: 197px;
+      overflow: visible;
+    }
+
+    h3 {
+      margin-bottom: 4px;
+    }
+  }
+
+  .ring {
+    fill: var(--text);
+  }
+
+  .keyhole {
+    fill: var(--coral);
+  }
+
+  .others {
+    fill: var(--text);
+    opacity: 0.14;
+  }
+
+  .waves {
+    fill: none;
+    stroke: var(--drawing);
+
+    circle {
+      transform-origin: 120px 90px;
+      stroke-width: 5;
+    }
+
+    circle:nth-child(2) {
+      stroke-width: 4;
+      opacity: 0.45;
+    }
+
+    circle:nth-child(3) {
+      stroke-width: 3;
+      opacity: 0.2;
+    }
+  }
+
+  .door-key {
+    fill: var(--drawing);
+  }
+
+  .switch {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    place-items: center;
+    width: 152px;
+    height: 80px;
+    padding: 6px;
+    border-radius: 40px;
+    background: var(--cobalt);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: #fff;
+      translate: 72px;
+      transition: translate 450ms var(--in-out);
+    }
+
+    img {
+      position: relative;
+      transition: 450ms var(--in-out);
+      transition-property: scale, filter;
+    }
+
+    img:first-child {
+      border-radius: 50%;
+      scale: 0.85;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .find[data-seen] circle {
+      animation: wave 900ms var(--out) backwards;
+
+      &:nth-child(2) {
+        animation-delay: 120ms;
+      }
+
+      &:nth-child(3) {
+        animation-delay: 240ms;
+      }
+    }
+
+    .door-key {
+      transition: translate 600ms var(--out) 150ms;
+    }
+
+    .enter:not([data-seen]) .door-key {
+      translate: 24px;
+    }
+
+    .switch::before,
+    .switch img {
+      transition-delay: 300ms;
+    }
+
+    .flip:not([data-seen]) .switch {
+      &::before {
+        translate: 0;
+      }
+
+      img:first-child {
+        scale: 1;
+      }
+
+      img:last-child {
+        scale: 0.85;
+        filter: brightness(0) invert(1);
+      }
+    }
+  }
+
+  @keyframes wave {
+    from {
+      opacity: 0;
+      scale: 0.7;
+    }
+  }
+
+  @media (max-width: 699px) {
+    .workings {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

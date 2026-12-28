@@ -1,0 +1,44 @@
+---
+import "../site.css";
+import Logo from "../parts/Logo.astro";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found | Free Your Omni</title>
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline src="/theme.js"></script>
+    <script
+      is:inline
+      defer
+      src="https://cdn.visitors.now/v.js"
+      data-token="0188113c-92fc-4c9b-8d20-9f2666a1b2a9"
+    ></script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main class="missing">
+      <Logo size={64} full />
+      <h1>Nothing here</h1>
+      <a class="button" href="/">
+        Go to the start
+      </a>
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  .missing {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 24px;
+    min-height: 100svh;
+    padding: 24px;
+    text-align: center;
+  }
+</style>
