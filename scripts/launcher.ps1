@@ -5,6 +5,7 @@
 param([string]$DeviceHost = "")
 
 $ErrorActionPreference = "Stop"
+try { [Console]::OutputEncoding = [Text.UTF8Encoding]::new() } catch {}  # so the ✓ renders on Win 10
 $ACTION   = "@@ACTION@@"
 $DevUser  = "targetdarts"
 $DevPass  = "target_omni"
@@ -34,7 +35,10 @@ function Probe([string]$ip) {
 
 function LocalPrefix {
   try {
-    $cfg = Get-NetIPConfiguration | Where-Object { $_.IPv4DefaultGateway -and $_.IPv4Address } | Select-Object -First 1
+    $cfgs = @(Get-NetIPConfiguration | Where-Object { $_.IPv4DefaultGateway -and $_.IPv4Address })
+    # Prefer a home-network adapter (private range) over a VPN / virtual one.
+    $priv = $cfgs | Where-Object { $_.IPv4Address.IPAddress -match '^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)' } | Select-Object -First 1
+    $cfg = if ($priv) { $priv } else { $cfgs | Select-Object -First 1 }
     $ip = $cfg.IPv4Address.IPAddress
     if ($ip) { return @{ self = $ip; base = ($ip -replace '\.\d+$', '') } }
   } catch {}
@@ -104,8 +108,36 @@ try {
   $engine = Join-Path $work "omni-apply.sh"
   $bytes = [Convert]::FromBase64String($EngineB64)
   [IO.File]::WriteAllBytes($engine, $bytes)       # bytes verbatim: keeps LF line endings
-  $askpass = Join-Path $work "askpass.cmd"
-  Set-Content -Path $askpass -Value "@echo off`r`necho $DevPass" -Encoding ASCII
+
+  # Automatic sign-in needs OpenSSH >= 8.4 (for SSH_ASKPASS_REQUIRE). Older
+  # Windows ignores it and would sit on a password prompt, so stop with advice.
+  try { $sshVer = (& ssh -V 2>&1) -join '' } catch { $sshVer = '' }
+  if ($sshVer -match 'OpenSSH[_ ](?:for_Windows_)?(\d+)\.(\d+)') {
+    if ([int]$Matches[1] -lt 8 -or ([int]$Matches[1] -eq 8 -and [int]$Matches[2] -lt 4)) {
+      Bad "Your Windows SSH is too old to sign in automatically."
+      Line "  Update Windows (Settings > Windows Update), then run this again." DarkGray
+      return
+    }
+  }
+
+  # Windows OpenSSH launches SSH_ASKPASS with CreateProcess, which won't run a
+  # .cmd/.bat — it must be a real .exe. Build a tiny one with the in-box C#
+  # compiler (ships with every Win10/11); fall back to Add-Type if the path moves.
+  $askpass = Join-Path $work "askpass.exe"
+  $csSrc = "public class A{public static void Main(){System.Console.Out.Write(""$DevPass\n"");}}"
+  $src = Join-Path $work "ap.cs"
+  Set-Content -Path $src -Value $csSrc -Encoding ASCII
+  $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+  if (-not (Test-Path $csc)) { $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework\v4.0.30319\csc.exe' }
+  if (Test-Path $csc) { & $csc /nologo /target:exe "/out:$askpass" "$src" 2>$null | Out-Null }
+  if (-not (Test-Path $askpass)) {
+    try { Add-Type -OutputType ConsoleApplication -OutputAssembly $askpass -TypeDefinition $csSrc } catch {}
+  }
+  if (-not (Test-Path $askpass)) {
+    Bad "Couldn't set up the secure sign-in helper on this PC."
+    Line "  Update Windows and try again, or ask for help." DarkGray
+    return
+  }
 
   $env:SSH_ASKPASS = $askpass
   $env:SSH_ASKPASS_REQUIRE = "force"
@@ -113,7 +145,7 @@ try {
 
   $color = "color"
   $remote = "bash -s -- $ACTION $color"
-  $args = @(
+  $sshArgs = @(
     "-o", "StrictHostKeyChecking=accept-new",
     "-o", "UserKnownHostsFile=$([IO.Path]::Combine($work,'known'))",
     "-o", "PubkeyAuthentication=no",
@@ -121,10 +153,10 @@ try {
     "-o", "ConnectTimeout=10",
     "$DevUser@$ip", $remote
   )
-  $p = Start-Process -FilePath "ssh" -ArgumentList $args -RedirectStandardInput $engine -NoNewWindow -Wait -PassThru
+  $p = Start-Process -FilePath "ssh" -ArgumentList $sshArgs -RedirectStandardInput $engine -NoNewWindow -Wait -PassThru
   if ($p.ExitCode -ne 0) {
-    Bad "Something went wrong talking to the Omni."
-    Line "  It is safe to run this again." DarkGray
+    Bad "The setup didn't finish."
+    Line "  If there's a message just above, that explains why. It is always safe to run this again." DarkGray
     return
   }
 } finally {
@@ -134,11 +166,19 @@ try {
 
 if ($ACTION -eq "install") {
   Head "Done"
-  Good "Autodarts is on."
-  Write-Host "  Finish Autodarts setup: " -NoNewline; Write-Host "http://$ip`:3180" -ForegroundColor Cyan
-  Write-Host "  Switch app any time:    " -NoNewline; Write-Host "http://$ip`:8080" -ForegroundColor Cyan
-  Line "  Bookmark the switch page - no need to run this again." DarkGray
+  Good "Autodarts is on. Your Omni is ready to play."
+  Write-Host ""
+  Write-Host "  Switch app any time     " -NoNewline; Write-Host "http://$ip`:8080" -ForegroundColor Cyan
+  Write-Host "  Finish Autodarts setup  " -NoNewline; Write-Host "http://$ip`:3180" -ForegroundColor Cyan
+  Write-Host ""
+  Line "  Bookmark the switch page. That one link lets anyone in the house flip" DarkGray
+  Line "  between Autodarts and DartCounter - no computer needed." DarkGray
+  Line "" DarkGray
+  Line "  Heads up: this address can change when your router restarts. To keep it" DarkGray
+  Line "  the same, reserve your Omni's address in your router (look for ""DHCP" DarkGray
+  Line "  reservation""). If a link ever stops working, just run this again and" DarkGray
+  Line "  it'll find your Omni's new address." DarkGray
 } else {
   Head "Done"
-  Good "Your Omni is back to normal. DartCounter is on."
+  Good "Your Omni is back to normal. DartCounter is on, and updates are re-enabled."
 }

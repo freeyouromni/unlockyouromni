@@ -50,6 +50,9 @@ die()  { printf '%s\n' "  ${RED}✗ $*${OFF}" >&2; exit 1; }
 dartcounter_up() { curl -fsS -m 3 -o /dev/null "http://127.0.0.1:8070/status" 2>/dev/null; }
 autodarts_up()   { curl -fsS -m 3 -o /dev/null "http://127.0.0.1:3180/"       2>/dev/null; }
 
+# Wait up to N seconds (default 15) for a probe to start answering.
+wait_for() { _n="${2:-15}"; while [ "$_n" -gt 0 ]; do "$1" && return 0; sleep 1; _n=$((_n - 1)); done; return 1; }
+
 # ── scorer control (exactly one at a time) ──────────────────────────────────
 to_dartcounter() {
   systemctl --user disable --now autodarts >/dev/null 2>&1 || true
@@ -144,6 +147,12 @@ let busy = false;
 const run = (cmd, args) =>
   new Promise((resolve) => execFile(cmd, args, { timeout: 20000 }, (err) => resolve(!err)));
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const waitUp = async (port, path_, tries) => {
+  for (let i = 0; i < tries; i++) { if (await probe(port, path_)) return true; await sleep(1000); }
+  return false;
+};
+
 const probe = (port, path_) =>
   new Promise((resolve) => {
     const req = http.get({ host: '127.0.0.1', port, path: path_, timeout: 2500 }, (res) => {
@@ -163,11 +172,17 @@ async function toDartcounter() {
   await run(PM2, ['start', APP]);
   await run(PM2, ['restart', APP]);
   await run(PM2, ['save']);
+  await waitUp(8070, '/status', 20);
 }
 async function toAutodarts() {
   await run(PM2, ['stop', APP]);
   await run(PM2, ['save']);
   await run('systemctl', ['--user', 'enable', '--now', 'autodarts']);
+  // Make sure it really started. If not, put DartCounter back so the board is
+  // never left with no scorer, and tell the page what happened.
+  if (await waitUp(3180, '/', 25)) return;
+  await toDartcounter();
+  throw new Error('Autodarts could not start — DartCounter is still running. Give it a moment and try again.');
 }
 
 function sendJSON(res, code, obj) {
@@ -192,7 +207,6 @@ http.createServer(async (req, res) => {
       busy = true;
       try {
         if (req.url.endsWith('autodarts')) await toAutodarts(); else await toDartcounter();
-        await new Promise((r) => setTimeout(r, 1500));
       } finally { busy = false; }
       return sendJSON(res, 200, await state());
     }
@@ -388,15 +402,24 @@ case "$ACTION" in
 
     step "Turning on Autodarts"
     to_autodarts
-    sleep 1
-    autodarts_up && ok "Autodarts is live" || warn "Autodarts hasn't answered yet; the board page will finish it"
+    if wait_for autodarts_up 25; then
+      ok "Autodarts is live"
+    else
+      warn "Autodarts didn't come up — putting DartCounter back so your board still works"
+      to_dartcounter
+      wait_for dartcounter_up 15 || true
+      die "Autodarts could not start. Your Omni is safe and still scoring on DartCounter. It's fine to try again."
+    fi
     ;;
 
   restore)
     step "Switching back to DartCounter"
     to_dartcounter
-    sleep 1
-    dartcounter_up && ok "DartCounter scorer is back" || warn "DartCounter scorer hasn't answered yet"
+    if wait_for dartcounter_up 20; then
+      ok "DartCounter scorer is back"
+    else
+      warn "DartCounter hasn't answered yet; it should come up on its own shortly"
+    fi
 
     step "Turning firmware updates back on"
     resume_updates

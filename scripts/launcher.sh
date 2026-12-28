@@ -132,20 +132,28 @@ main() {
 
   head_ "Connecting"
   if ! run_remote "$IP"; then
-    bad "Something went wrong talking to the Omni."
-    info "It is safe to run this again."
+    bad "The setup didn't finish."
+    info "If there's a message just above, that explains why. It is always safe to run this again."
     exit 1
   fi
 
   if [ "$ACTION" = install ]; then
     head_ "Done"
-    good "Autodarts is on."
-    say  "  ${B}Finish Autodarts setup:${Z} ${A}http://$IP:3180${Z}"
-    say  "  ${B}Switch app any time:${Z}   ${A}http://$IP:8080${Z}"
-    info "  Bookmark the switch page — no need to run this again."
+    good "Autodarts is on. Your Omni is ready to play."
+    say  ""
+    say  "  ${B}Switch app any time${Z}     ${A}http://$IP:8080${Z}"
+    say  "  ${B}Finish Autodarts setup${Z}  ${A}http://$IP:3180${Z}"
+    say  ""
+    info "  Bookmark the switch page. That one link lets anyone in the house flip"
+    info "  between Autodarts and DartCounter — no computer needed."
+    info ""
+    info "  Heads up: this address can change when your router restarts. To keep it"
+    info "  the same, reserve your Omni's address in your router (look for \"DHCP"
+    info "  reservation\"). If a link ever stops working, just run this again and"
+    info "  it'll find your Omni's new address."
   else
     head_ "Done"
-    good "Your Omni is back to normal. DartCounter is on."
+    good "Your Omni is back to normal. DartCounter is on, and updates are re-enabled."
   fi
 }
 main
