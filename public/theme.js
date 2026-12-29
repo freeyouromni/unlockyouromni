@@ -7,7 +7,7 @@ function apply() {
   const theme = localStorage.getItem("theme") ?? systemTheme();
   root.dataset.theme = theme;
   for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
-    meta.content = theme === "dark" ? "#070716" : "#ffffff";
+    meta.content = theme === "dark" ? "#20223f" : "#070716";
   }
 }
 

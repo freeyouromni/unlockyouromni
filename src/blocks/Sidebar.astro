@@ -59,7 +59,7 @@ const sections = [
 
   .sidebar-inner {
     position: sticky;
-    top: 0;
+    top: var(--bar-small);
     display: grid;
     justify-items: start;
     gap: 44px;
@@ -161,6 +161,21 @@ const sections = [
 
     .sections {
       display: none;
+    }
+  }
+
+  @media (max-width: 359px) {
+    .sidebar-inner {
+      padding: 0 4px 0 16px;
+    }
+
+    .brand {
+      gap: 8px;
+      font-size: 18px;
+    }
+
+    .actions {
+      margin-left: 0;
     }
   }
 </style>

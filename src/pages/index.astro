@@ -1,5 +1,6 @@
 ---
 import "../site.css";
+import Sites from "../blocks/Sites.astro";
 import Sidebar from "../blocks/Sidebar.astro";
 import Intro from "../blocks/Intro.astro";
 import HowTo from "../blocks/HowTo.astro";
@@ -28,8 +29,8 @@ const description =
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
 
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#070716" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#070716" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#20223f" />
     <script is:inline src="/theme.js"></script>
     <script
       is:inline
@@ -58,6 +59,7 @@ const description =
     <StructuredData description={description} />
   </head>
   <body>
+    <Sites />
     <div class="page">
       <Sidebar />
       <main class="content">
