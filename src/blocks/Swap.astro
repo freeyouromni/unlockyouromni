@@ -1,5 +1,5 @@
 ---
-import Logo from "../parts/Logo.astro";
+const alt = "The switch page open on a phone, with Autodarts running";
 ---
 
 <section class="block" id="swap">
@@ -18,77 +18,11 @@ import Logo from "../parts/Logo.astro";
     </div>
 
     <div class="swap-picture">
-      <div class="phone" aria-hidden="true">
-        <div class="phone-screen">
-          <span class="ios-island"></span>
-          <div class="ios-status">
-            <span class="ios-time">9:41</span>
-            <span class="ios-icons">
-              <svg width="18" height="11" viewBox="0 0 18 11" fill="currentColor">
-                <rect x="0" y="7" width="3" height="4" rx="1"></rect>
-                <rect x="5" y="5" width="3" height="6" rx="1"></rect>
-                <rect x="10" y="2.5" width="3" height="8.5" rx="1"></rect>
-                <rect x="15" y="0" width="3" height="11" rx="1"></rect>
-              </svg>
-              <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor">
-                <path d="M8 2.2c2.3 0 4.4.9 6 2.4l-1.4 1.4A6.5 6.5 0 0 0 8 5.1 6.5 6.5 0 0 0 3.4 6L2 4.6A8.5 8.5 0 0 1 8 2.2Zm0 3.6c1.3 0 2.5.5 3.4 1.4L8 10.6 4.6 7.2A4.8 4.8 0 0 1 8 5.8Z"></path>
-              </svg>
-              <svg width="25" height="12" viewBox="0 0 25 12" fill="none">
-                <rect x="0.6" y="0.6" width="20" height="10.8" rx="3" stroke="currentColor" stroke-opacity="0.4"></rect>
-                <rect x="2" y="2" width="16" height="8" rx="1.8" fill="currentColor"></rect>
-                <rect x="22" y="3.5" width="1.6" height="5" rx="0.8" fill="currentColor" fill-opacity="0.5"></rect>
-              </svg>
-            </span>
-          </div>
-
-          <div class="phone-page">
-            <div class="phone-brand">
-              <Logo size={20} />
-              Free Your Omni
-            </div>
-            <p class="phone-title">Pick your scorer</p>
-            <p class="phone-now"><span class="phone-dot"></span>Autodarts is on</p>
-            <div class="scorers">
-              <div class="scorer">
-                <span class="scorer-mark">
-                  <img src="/brand/dartcounter.svg" width="32" height="32" alt="" />
-                </span>
-                <span class="scorer-text">
-                  <b>DartCounter</b>
-                  <span>The app it came with</span>
-                </span>
-              </div>
-              <div class="scorer on">
-                <span class="scorer-mark">
-                  <img src="/brand/autodarts.svg" width="28" height="28" alt="" />
-                </span>
-                <span class="scorer-text">
-                  <b>Autodarts</b>
-                  <span>Play people online</span>
-                </span>
-                <svg class="scorer-tick" width="17" height="17" viewBox="0 0 20 20" aria-hidden="true">
-                  <path d="M4 10.5L8.5 15L16 5.5"></path>
-                </svg>
-              </div>
-            </div>
-          </div>
-
-          <div class="ios-safari">
-            <div class="ios-url">
-              <span class="ios-aa">a<small>A</small></span>
-              <span class="ios-host">192.168.1.50:8080</span>
-              <svg class="ios-reload" width="15" height="15" viewBox="0 0 16 16">
-                <path d="M13 3.5V6.5H10M12.6 6.4A5 5 0 1 0 13 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
-              </svg>
-            </div>
-            <div class="ios-tools">
-              <svg class="on" width="12" height="20" viewBox="0 0 12 20"><path d="M10 2L3 10L10 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-              <svg width="12" height="20" viewBox="0 0 12 20"><path d="M2 2L9 10L2 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-              <svg class="on" width="18" height="20" viewBox="0 0 18 20"><path d="M9 2V12M9 2L5.5 5.5M9 2L12.5 5.5M3 10V17H15V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-              <svg class="on" width="17" height="20" viewBox="0 0 17 20"><path d="M4 3H13V17L8.5 13.5L4 17V3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-              <svg class="on" width="20" height="20" viewBox="0 0 20 20"><rect x="3" y="3" width="10" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"></rect><rect x="7" y="7" width="10" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"></rect></svg>
-            </div>
-          </div>
+      <div class="phone">
+        <i></i><i></i><i></i><i></i><i></i>
+        <div class="phone-glass">
+          <img class="phone-light" src="/switch-light.webp" width="783" height="1702" loading="lazy" {alt} />
+          <img class="phone-dark" src="/switch-dark.webp" width="783" height="1702" loading="lazy" {alt} />
         </div>
       </div>
     </div>
@@ -118,6 +52,7 @@ import Logo from "../parts/Logo.astro";
   }
 
   .swap-picture {
+    isolation: isolate;
     display: flex;
     justify-content: center;
     padding: 36px 0;
@@ -125,218 +60,110 @@ import Logo from "../parts/Logo.astro";
     background: var(--panel);
   }
 
+  /* A metal band, a black edge, then the screen. */
   .phone {
-    width: 280px;
-    aspect-ratio: 280 / 596;
-    padding: 11px;
-    border-radius: 52px;
-    background: #0a0a0f;
-    box-shadow:
-      0 20px 50px #07071636,
-      inset 0 0 0 2px #2a2a35;
-  }
-
-  .phone-screen {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    overflow: hidden;
-    border-radius: 42px;
-    background: var(--page);
+    width: 285px;
+    padding: 3px;
+    border-radius: 53px;
+    background: linear-gradient(
+      90deg,
+      #6f7076,
+      #e9eaed 1%,
+      #a7a8ae 2.4%,
+      #c9cace 50%,
+      #a7a8ae 97.6%,
+      #e9eaed 99%,
+      #6f7076
+    );
+    box-shadow:
+      0 2px 4px #07071630,
+      0 28px 56px -12px #07071660;
+
+    /* The buttons: action, volume up, volume down, power, camera. */
+    i {
+      position: absolute;
+      z-index: -1;
+      left: -2px;
+      width: 4px;
+      height: 44px;
+      border-radius: 2px 0 0 2px;
+      background: linear-gradient(90deg, #7b7c82, #c4c5ca);
+      box-shadow:
+        inset 0 1px #ffffff66,
+        inset 0 -1px #00000059;
+
+      &:nth-child(1) {
+        top: 108px;
+        height: 24px;
+      }
+
+      &:nth-child(2) {
+        top: 154px;
+      }
+
+      &:nth-child(3) {
+        top: 210px;
+      }
+
+      &:nth-child(n + 4) {
+        right: -2px;
+        left: auto;
+        border-radius: 0 2px 2px 0;
+        background: linear-gradient(270deg, #7b7c82, #c4c5ca);
+      }
+
+      &:nth-child(4) {
+        top: 176px;
+        height: 72px;
+      }
+
+      &:nth-child(5) {
+        top: 372px;
+        right: -1px;
+        height: 50px;
+      }
+    }
   }
 
-  .ios-island {
-    position: absolute;
-    top: 10px;
-    left: 50%;
-    translate: -50% 0;
-    width: 84px;
-    height: 25px;
-    border-radius: 14px;
-    background: #000;
-    z-index: 2;
-  }
-
-  .ios-status {
-    display: flex;
-    flex: none;
-    align-items: center;
-    justify-content: space-between;
-    height: 46px;
-    padding: 0 24px 0 28px;
-    color: var(--text);
-  }
-
-  .ios-time {
-    font: 600 14px / 1 var(--sans);
-    letter-spacing: 0.02em;
-  }
-
-  .ios-icons {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  }
-
-  .phone-page {
-    display: flex;
-    flex: 1;
-    min-height: 0;
-    flex-direction: column;
-    padding: 8px 16px 0;
-  }
-
-  .phone-brand {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--text);
-    font: 600 15px / 1 var(--display);
-    letter-spacing: -0.02em;
-  }
-
-  .phone-title {
-    margin-top: 14px;
-    color: var(--text);
-    font: 600 20px / 25px var(--display);
-    letter-spacing: -0.03em;
-  }
-
-  .phone-now {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 5px 0 14px;
-    color: var(--muted);
-    font-size: 13px;
-  }
-
-  .phone-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #35c66b;
-  }
-
-  .scorers {
-    display: grid;
-    gap: 10px;
-  }
-
-  .scorer {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    padding: 10px;
-    border: 1px solid var(--line);
-    border-radius: 15px;
-    background: var(--page);
-  }
-
-  .scorer.on {
+  .phone-glass {
+    position: relative;
     padding: 9px;
-    border: 2px solid var(--cobalt);
-  }
+    border-radius: 50px;
+    background: #050507;
+    box-shadow:
+      0 0 0 0.5px #3a3b40,
+      inset 0 0 2px 0.5px #4a4b52;
 
-  [data-theme="dark"] .scorer.on {
-    border-color: var(--accent);
-  }
-
-  .scorer-mark {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: light-dark(#fff, var(--wash));
-  }
-
-  .scorer-text {
-    display: grid;
-    flex: 1;
-    min-width: 0;
-
-    b {
-      color: var(--text);
-      font-size: 15px;
-      font-weight: 600;
+    img {
+      width: 100%;
+      height: auto;
+      border-radius: 41px;
     }
 
-    span {
-      color: var(--muted);
-      font-size: 12.5px;
+    /* The camera cut-out. */
+    &::after {
+      content: "";
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      width: 80px;
+      height: 24px;
+      border-radius: 12px;
+      background:
+        radial-gradient(circle at 67px 12px, #2b3a66 0 1.5px, #10131f 2px 4.5px, transparent 5px),
+        #000;
+      translate: -50%;
     }
   }
 
-  .scorer-tick {
-    flex: none;
-    fill: none;
-    stroke: var(--cobalt);
-    stroke-width: 2.4;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+  .phone-dark,
+  [data-theme="dark"] .phone-light {
+    display: none;
   }
 
-  [data-theme="dark"] .scorer-tick {
-    stroke: var(--accent);
-  }
-
-  .ios-safari {
-    flex: none;
-    padding: 9px 12px 8px;
-    background: light-dark(#f4f4f7, #141420);
-    border-top: 1px solid var(--line);
-  }
-
-  .ios-url {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    height: 38px;
-    padding: 0 12px;
-    border-radius: 11px;
-    background: light-dark(#fff, #26262f);
-    color: var(--text);
-  }
-
-  .ios-aa {
-    flex: none;
-    color: var(--faint);
-    font: 600 14px / 1 var(--sans);
-
-    small {
-      font-size: 10px;
-    }
-  }
-
-  .ios-host {
-    flex: 1;
-    overflow: hidden;
-    font-size: 13px;
-    text-align: center;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .ios-reload {
-    flex: none;
-    color: var(--faint);
-  }
-
-  .ios-tools {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 11px 8px 0;
-    color: var(--faint);
-
-    .on {
-      color: var(--accent);
-    }
+  [data-theme="dark"] .phone-dark {
+    display: block;
   }
 
   @media (max-width: 699px) {
